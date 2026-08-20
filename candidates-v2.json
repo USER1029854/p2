@@ -1,0 +1,267 @@
+{
+ "meta": {
+  "version": 2,
+  "date": "2026-08-20",
+  "method": "authority-first: discover from Approval graph (rank spenders by distinct funded approvers), subtract watched denylist, keep long tail, confirm on-chain. 'unwatched' operationalized = live authority x collapsed attention x unreadability.",
+  "sweep_stats": {
+   "eth_nonfamous_spenders": 1233,
+   "arb": 451,
+   "base": 227
+  },
+  "confidence": "All featured entries confirmed on-chain this session (approvers, code, balance, verified-status, creation, proxy/impl, owner). Candidates not findings.",
+  "gaps": [
+   "BNB: no free eth_getLogs -> authority sweep could not run there; BNB entries from known incidents only",
+   "Base name-resolution partial (Blockscout rate limits)",
+   "Cluster A contracts unverified = logic unread by design",
+   "approver counts are lower bounds",
+   "sweep indexed blue-chip tokens only",
+   "DefiLlama /forks & /oracles still paywalled"
+  ]
+ },
+ "shortlist": [
+  {
+   "rank": 1,
+   "chain": "eth+arb",
+   "address": "0xc1d13492285eb664951e201bf7c80c7c6318a1b5",
+   "approvers": 122,
+   "code": 4635,
+   "balance_eth": 48,
+   "verified": false,
+   "created": "2026-06-11",
+   "shapes": [
+    "7",
+    "2"
+   ],
+   "note": "unverified on ETH & ARB, fresh, holds ETH + broad approvals"
+  },
+  {
+   "rank": 2,
+   "chain": "eth",
+   "address": "0x40aa958dd87fc8305b97f2ba922cddca374bcd7f",
+   "approvers": 268,
+   "code": 2133,
+   "verified": true,
+   "name": "TokenApprove",
+   "created": "2022-03-18",
+   "shapes": [
+    "7"
+   ],
+   "note": "ancient approve-proxy (OpenOcean/O3-style), unwatched residue"
+  },
+  {
+   "rank": 3,
+   "chain": "eth+arb+base",
+   "address": "0x8157a9d65807521fbb8db8f37eeecefdd247e9b1",
+   "base_sibling": "0x57df6092665eb6058de53939612413ff4b09114e",
+   "approvers": 170,
+   "code": 1610,
+   "verified": false,
+   "created": "2025-07-14",
+   "shapes": [
+    "7",
+    "2"
+   ],
+   "note": "unverified multichain, same bytecode size on 3 chains"
+  },
+  {
+   "rank": 4,
+   "chain": "arb",
+   "address": "0x0d9d44b6d55f0413c9fd168e78e9e2aab794bfbd",
+   "approvers": 124,
+   "code": 4483,
+   "verified": true,
+   "name": "Vault",
+   "created": "2026-04-03",
+   "owner": "0x84d28ffb4bdccfe39038cb2370c91aed64f409ae",
+   "shapes": [
+    "4",
+    "7"
+   ],
+   "note": "fresh custom vault, top ARB approver-sink, non-standard iface"
+  },
+  {
+   "rank": 5,
+   "chain": "eth+arb",
+   "address": "0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973",
+   "approvers": 61,
+   "code": 22123,
+   "verified": false,
+   "created": "2025-12-17",
+   "shapes": [
+    "7"
+   ],
+   "note": "22KB unverified logic on 2 chains holding approvals"
+  },
+  {
+   "rank": 6,
+   "chain": "eth",
+   "address": "0x69460570c93f9de5e2edbc3052bf10125f0ca22d",
+   "approvers": 124,
+   "verified": true,
+   "name": "RangoDiamond",
+   "impl": "0xad3bc44db7208a14905b10ba61a5b3971e5be5ae",
+   "impl_name": "RangoChainFlipFacet",
+   "shapes": [
+    "7"
+   ],
+   "note": "obscure LiFi/Socket sibling; arbitrary-call + approvals; multichain same address"
+  },
+  {
+   "rank": 7,
+   "chain": "eth",
+   "address": "0xda5928d59ece82808af2cbbe4f2872fea8e12cd6",
+   "approvers": 57,
+   "verified": true,
+   "name": "CErc20Delegator(caWBTC)",
+   "comptroller": "0x0b9af1fd73885ad52680a1aeaa7a3f17ac702afa",
+   "oracle": "0xfba2712d3bbcf32c6e0178a21955b61fe1ff424a",
+   "oracle_type": "ChainlinkPriceOracle",
+   "oracle_owner": "0x6c15e4bc44cc5674b1d7956d0e9596d2e509ed24",
+   "markets": 12,
+   "created": "2025-03-19",
+   "shapes": [
+    "4",
+    "6"
+   ],
+   "note": "unwatched Ethereum Compound fork; Chainlink oracle -> screen shape4 empty-market rounding + shape6 feed config"
+  },
+  {
+   "rank": 8,
+   "chain": "arb",
+   "address": "0x9e36cb86a159d479ced94fa05036f235ac40e1d5",
+   "approvers": 14,
+   "balance_eth": 1345,
+   "verified": true,
+   "name": "AstherusVault",
+   "impl": "0x896a363007ba67f677eb2d1e8cc00f8b61697d1a",
+   "created": "2025-04-03",
+   "shapes": [
+    "4"
+   ],
+   "note": "1345 ETH behind one vault, thin approver set"
+  },
+  {
+   "rank": 9,
+   "chain": "eth",
+   "address": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+   "approvers": 61,
+   "verified": true,
+   "name": "Diamond",
+   "impl": "0x7ec117ed6e17a0e8eb643d9d3864081090b41b59",
+   "impl_verified": false,
+   "shapes": [
+    "7"
+   ],
+   "note": "vanity diamond with unreadable implementation"
+  },
+  {
+   "rank": 10,
+   "chain": "arb",
+   "address": "0xff27baee76495a33caed3c7cad31e404034b8911",
+   "approvers": 12,
+   "verified": true,
+   "name": "AvocadoLending",
+   "created": "2026-05-01",
+   "owner": "0xbc4cc0e2e6fabde102c25eb7749ebf0257dc1603",
+   "shapes": [
+    "2",
+    "7"
+   ],
+   "note": "Instadapp Avocado smart-wallet lending; delegation-authority family"
+  },
+  {
+   "rank": 11,
+   "chain": "eth",
+   "address": "0x1e0049783f008a0085193e00003d00cd54003c71",
+   "approvers": 322,
+   "code": 3190,
+   "verified": true,
+   "name": "Conduit",
+   "shapes": [
+    "7",
+    "1"
+   ],
+   "note": "322 approvers behind a settlement conduit; check if it settles on a signature (shape1)"
+  },
+  {
+   "rank": 12,
+   "chain": "arb",
+   "address": "0xd46e9950f36ec60e805a5f61e0bd955a90b8f125",
+   "approvers": 25,
+   "verified": true,
+   "name": "BatchZeroTokenFromTo",
+   "shapes": [
+    "7"
+   ],
+   "note": "batched transferFrom executor on approvals"
+  },
+  {
+   "rank": 13,
+   "chain": "base",
+   "address": "0xbeeff2490feffa212fac2f6553682c219e6a8845",
+   "approvers": 22,
+   "code": 21808,
+   "verified": true,
+   "name": "VaultV2",
+   "shapes": [
+    "4"
+   ],
+   "note": "Base vault; 'beeff' vanity => Beefy-family (verify)"
+  },
+  {
+   "rank": 14,
+   "chain": "arb",
+   "address": "0x7452c558d45f8afc8c83dae62c3f8a5be19c71f6",
+   "approvers": 53,
+   "verified": true,
+   "name": "Router",
+   "created": "2023-07-04",
+   "shapes": [
+    "7"
+   ]
+  },
+  {
+   "rank": 15,
+   "chain": "base",
+   "address": "0xe1f8cd9ac4e4a65f54f38a5cdafca44f6dd68b53",
+   "approvers": 51,
+   "code": 24542,
+   "verified": false,
+   "shapes": [
+    "7"
+   ],
+   "note": "unverified Base-native, large"
+  }
+ ],
+ "clusterA_unverified_authoritative": [
+  "0xc1d13492285eb664951e201bf7c80c7c6318a1b5 (eth+arb, 48 ETH, 2026-06-11)",
+  "0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973 (eth+arb, 22KB, 2025-12-17)",
+  "0x8157a9d65807521fbb8db8f37eeecefdd247e9b1 (eth+arb+base 0x57df6092, 1610b)",
+  "0xe1f8cd9ac4e4a65f54f38a5cdafca44f6dd68b53 (base, 24.5KB)",
+  "0xbf849d99e3182cb9c8654c797d404c339d93b146 (base, 21.4KB)",
+  "0x698cb2b6dd822994581fea6ea4fc755d1363a92f (base, 9.9KB)",
+  "0xcaf22ce31298cf2bf1d152862f80216478ad7c67 (base, 23.8KB)"
+ ],
+ "dropped_as_watched_after_ID": [
+  "0x28b5a0e9...=CCTP TokenMessengerV2",
+  "0x7777...834c=Pimlico SingletonPaymasterV7",
+  "0x50c4e75a...=0x AllowanceHolder",
+  "0xc36442b4...=Uniswap NPM",
+  "CurveStableSwapNG",
+  "FluidDexT1",
+  "MetaBridge",
+  "RelayApprovalProxyV3(semi)"
+ ],
+ "carried_from_v1": {
+  "planet_finance_bsc": "see candidate-addresses.md (oracle + 16 markets, TWAP subset, AQUA/WBNB pool, 2 zero-pool markets)",
+  "level_referral_bsc": "0x977087422C008233615b572fBC3F209Ed300063a"
+ },
+ "reproducibility": [
+  "sweep.py",
+  "watched_spenders.txt",
+  "tk.py",
+  "keccak.py",
+  "sinks_arb.json",
+  "base_logs.json"
+ ]
+}
