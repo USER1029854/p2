@@ -1,0 +1,464 @@
+{
+ "meta": {
+  "stage": "candidate-surfacing",
+  "date": "2026-08-20",
+  "note": "Candidate queue, not findings. Ranked by authority not balance. CONFIRMED-LIVE = verified on-chain this session; FLAGGED = located, money/authority contract or shape not yet confirmed (gap named).",
+  "coverage_gaps": [
+   "BNB(56): no free logs/creation-date, state+partial-source only",
+   "new-deployment firehose (esp BNB/Base)",
+   "DefiLlama /forks & /oracles paywalled",
+   "approval counts are ~1yr lower bounds (getLogs 1000 cap)",
+   "shape1(signature) & shape4(4626) handed over as family+method"
+  ]
+ },
+ "clusters": [
+  {
+   "id": "C1",
+   "name": "Standing-approval sinks & arbitrary-call routers",
+   "shapes": [
+    "7",
+    "deprecated/ancient"
+   ],
+   "candidates": [
+    {
+     "tier": "CONFIRMED-LIVE",
+     "chain": "ethereum",
+     "address": "0x95E6F48254609A6ee006F7D493c8e5fB97094ceF",
+     "name": "0x ERC20Proxy",
+     "created": "2019-07-13",
+     "authority": "~0 balance; getLogs Approval->spender ~1yr=1000(saturated)/11 tokens, WETH 844 + USDT 132",
+     "money_logic": "0x v2/v3 ERC20 allowance target; pulls approved tokens on order settle",
+     "shapes": [
+      "7"
+     ],
+     "role": "allowance target",
+     "siblings": [
+      "0x Exchange v2/v3",
+      "ZeroEx v4 0xDef1C0..."
+     ],
+     "fork": "0x Protocol (canonical)",
+     "review": "watched code; unwatched = live approval residue on deprecated proxy",
+     "disclosure": "0x Immunefi (verify)"
+    },
+    {
+     "tier": "CONFIRMED-LIVE",
+     "chain": "ethereum",
+     "address": "0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE",
+     "name": "LiFiDiamond",
+     "created": "2022-10-20/blk15788692",
+     "authority": "~0 balance; getLogs ~1yr=1000(saturated)/151 tokens, WETH 386 + USDT 163",
+     "money_logic": "EIP-2535 diamond; facets pull approved token + arbitrary external call",
+     "shapes": [
+      "7"
+     ],
+     "signals": [
+      "re-exploitation 2022 & 2024"
+     ],
+     "role": "router",
+     "siblings": [
+      "facet impls",
+      "DiamondCutFacet"
+     ],
+     "fork": "LI.FI (canonical); widely forked",
+     "review": "watched (Immunefi) -> chase new facets/forks",
+     "disclosure": "LI.FI Immunefi (active)",
+     "multichain_same_address": [
+      "arbitrum",
+      "base",
+      "bsc"
+     ]
+    },
+    {
+     "tier": "CONFIRMED-LIVE",
+     "chain": "ethereum",
+     "address": "0x3a23F943181408EAC424116Af7b7790c94Cb97a5",
+     "name": "Socket Gateway",
+     "created": "2023-03-17/blk16848303",
+     "authority": "~0 balance; getLogs ~1yr=1000(saturated)/187 tokens, WETH 315 + USDT 92",
+     "money_logic": "Bungee/Socket gateway; pulls approved tokens, dispatches to route impls w/ outbound calls",
+     "shapes": [
+      "7"
+     ],
+     "signals": [
+      "incident Jan2024 unverified route"
+     ],
+     "role": "gateway",
+     "siblings": [
+      "registered route implementations"
+     ],
+     "fork": "Socket (canonical)",
+     "review": "watched (Immunefi)",
+     "disclosure": "Socket Immunefi (verify)",
+     "multichain_same_address": [
+      "arbitrum",
+      "base",
+      "bsc"
+     ]
+    },
+    {
+     "tier": "CONFIRMED-LIVE",
+     "chain": "ethereum",
+     "address": "0x6b7a87899490EcE95443e979cA9485CBE7E71522",
+     "name": "Multichain Anyswap Router V4",
+     "created": "2021-06-18/blk12657964",
+     "authority": "~0 balance; getLogs ~1yr=478/8 tokens (users STILL approving a dead bridge)",
+     "money_logic": "anySwapOut pulls approved tokens; release gated by off-chain MPC federation",
+     "shapes": [
+      "7",
+      "B"
+     ],
+     "signals": [
+      "dead-authority: Multichain collapsed Jul2023, MPC keys compromised"
+     ],
+     "role": "router",
+     "siblings": [
+      "Multichain Router V7 0x765277EebeCA2e31912C9946eAe1021199B39C61",
+      "AnyswapV*ERC20 wrapped assets"
+     ],
+     "fork": "Anyswap/Multichain; widely forked",
+     "review": "NO team/bounty/channel -> route to public revocation warning, not bounty"
+    },
+    {
+     "tier": "CONFIRMED-LIVE",
+     "chain": "ethereum",
+     "address": "0x765277EebeCA2e31912C9946eAe1021199B39C61",
+     "name": "Multichain Router V7",
+     "created": "2021-04-15",
+     "authority": "~0 balance; getLogs ~1yr=131/52 tokens",
+     "money_logic": "see V4",
+     "shapes": [
+      "7",
+      "B"
+     ],
+     "role": "router (sibling of V4)",
+     "fork": "Multichain",
+     "review": "dead project, no disclosure path"
+    },
+    {
+     "tier": "CONFIRMED-LIVE(residual)",
+     "chain": "ethereum",
+     "address": "0x17e8Ca1b4798B97602895f63206afCd1Fc90Ca5f",
+     "name": "Furucombo proxy",
+     "created": "proxy 2021-01-09/blk11618386; impl 0x86765dde9304bea32f65330d266155c4fa0c4f04 2021-02-26",
+     "authority": "~0 balance; 59 approvals/41 tokens ~1yr; current impl is POST-HACK FIXED handler",
+     "money_logic": "combo proxy delegatecalls registered handlers on user approvals",
+     "shapes": [
+      "7"
+     ],
+     "note": "classic vector patched; residual = handler/cube registry; weaker candidate",
+     "fork": "Furucombo",
+     "disclosure": "Furucombo Immunefi (verify)"
+    }
+   ]
+  },
+  {
+   "id": "C2",
+   "name": "Compound/Venus-fork lending oracles (BNB)",
+   "shapes": [
+    "3",
+    "6",
+    "re-exploitation"
+   ],
+   "candidates": [
+    {
+     "tier": "CONFIRMED-LIVE",
+     "chain": "bsc",
+     "address": "0xe235ee21299b232b13e9a119e553cc5d8a56cd0c",
+     "name": "Planet Finance UniswapAnchoredView oracle",
+     "created": "GAP (no free BNB creation API)",
+     "authority": "live: codesize 12938; Sourcify=UniswapAnchoredView; owner 0xfd525f21c17f2469b730a118e0568b4b459d61b9; UniswapLib.sol has getReserves()+currentCumulativePrices()",
+     "money_logic": "prices Compound-fork collateral from LIVE PancakeSwap-V2 reserves (counterfactual cumulative price, current block slice)",
+     "shapes": [
+      "3",
+      "6"
+     ],
+     "signals": [
+      "re-exploitation: Mar2026 attack failed only on out-of-gas; patch status unknown"
+     ],
+     "role": "oracle/registry",
+     "siblings_prefixes_need_full_resolution": [
+      "Comptroller 0x1e0c9d09...",
+      "gUSDT 0x045e2df6...->0x2f64203e...",
+      "gAQUA 0xcd221e15...->0x62535b49...",
+      "AQUA 0xb3cb6d2f...",
+      "AQUA/WBNB pair 0x7cde1a8e..."
+     ],
+     "fork": "Compound V2 UniswapAnchoredView (forked to PancakeSwap)",
+     "review": "one failed attack documented; obscure; likely abandoned",
+     "disclosure": "likely none (verify) -> direct outreach"
+    },
+    {
+     "tier": "FLAGGED",
+     "chain": "bsc",
+     "name": "Compound/Venus BSC-fork family",
+     "shapes": [
+      "3",
+      "6"
+     ],
+     "targets": [
+      "Fortress Loans",
+      "Annex Finance",
+      "ForTube",
+      "Channels Finance",
+      "Ola-style isolated pools"
+     ],
+     "gap": "addresses not resolved (no BNB name-search); check oracle spot-source & getPool()==0 fee-tier"
+    }
+   ],
+   "excluded": [
+    {
+     "name": "Sonne Finance Base soTokens",
+     "addresses": [
+      "0xf7B5965f5C117Eb1B5450187c9DcFccc3C317e8E",
+      "0xEC8FEa79026FfEd168cCf5C627c7f486D77b765F",
+      "0x1AfD1fF9E441973B7D34c7B8AbE91d94F1B23ce0"
+     ],
+     "reason": "revert on getCash/totalSupply/comptroller; one has codesize 0 -> decommissioned corpse. Kept as shape-4 exemplar only."
+    }
+   ]
+  },
+  {
+   "id": "C3",
+   "name": "GMX-style perp forks & referral engines",
+   "shapes": [
+    "3",
+    "5",
+    "deprecated-but-funded"
+   ],
+   "candidates": [
+    {
+     "tier": "CONFIRMED-LIVE",
+     "chain": "arbitrum",
+     "address": "0x489ee077994B6658eAfA855C308275EAd8097C4A",
+     "name": "GMX V1 Vault",
+     "created": "2021-08-31/blk227091",
+     "authority": "sunset Jul2025 but ~$1M+ still held: WBTC 5.91, LINK 11257, FRAX 383819, WETH 6.58, USDC.e ~263k, USDC ~21.7k, DAI 5183, UNI 1886, USDT 2684 (balanceOf reads)",
+     "money_logic": "GLP shared-liquidity vault; positions priced via VaultPriceFeed",
+     "shapes": [
+      "deprecated-but-funded",
+      "3?"
+     ],
+     "role": "reference impl; forks are the targets",
+     "review": "watched (GMX Immunefi active)",
+     "disclosure": "GMX Immunefi"
+    },
+    {
+     "tier": "CONFIRMED-LIVE",
+     "chain": "bsc",
+     "address": "0x977087422C008233615b572fBC3F209Ed300063a",
+     "name": "Level Finance LevelReferralControllerV2",
+     "created": "GAP (BNB)",
+     "authority": "live transparent proxy codesize 2104; impl 0x0e6d6c8d7604a7ef4948bbf421c4a031d9eeddb2 (codesize 10006); admin 0x8f886b4b10344289cead777953f95fa0317bcd33; owner 0x6023c6afa26a68e05672f111fdbb1de93cbac621",
+     "money_logic": "referral reward accounting/claim (LVL per epoch) for GMX-style perp",
+     "shapes": [
+      "5"
+     ],
+     "signals": [
+      "claimMultiple no epoch-dedup -> ~$1M drain May2023; bug added in POST-AUDIT upgrade"
+     ],
+     "role": "referral controller",
+     "siblings": [
+      "LevelPool/LiquidityRouter perp core (shape 3)",
+      "LVL/LGO tokens"
+     ],
+     "fork": "Level Finance (GMX-family, BSC); wound down -> deprecated",
+     "disclosure": "likely no active bounty (verify)"
+    },
+    {
+     "tier": "FLAGGED",
+     "name": "GMX V1 perp-fork family",
+     "shapes": [
+      "3",
+      "4"
+     ],
+     "targets": [
+      "Vaultka",
+      "Mummy Finance",
+      "Morphex",
+      "Metavault.trade",
+      "OPX Finance",
+      "El Dorado Exchange"
+     ],
+     "gap": "resolve Vault + VaultPriceFeed; confirm price source (spot vs Chainlink+spread)"
+    }
+   ]
+  },
+  {
+   "id": "C4",
+   "name": "Fresh-hump unaudited obscure (index-derived)",
+   "tier": "FLAGGED",
+   "note": "DefiLlama address = token (bookkeeping, confirmed); money contract is the gap",
+   "candidates": [
+    {
+     "name": "AZverse Perps",
+     "chains": [
+      "arbitrum",
+      "bsc",
+      "ethereum",
+      "bitcoin"
+     ],
+     "listed": "2026-07",
+     "tvl_usd": 51700000,
+     "audit": "none",
+     "shapes": [
+      "3",
+      "4",
+      "B"
+     ],
+     "gap": "resolve Arbitrum Asset Vault; partly custodial (custodian wallets + BTC hot wallet)"
+    },
+    {
+     "name": "3F",
+     "chains": [
+      "ethereum"
+     ],
+     "listed": "2026-05",
+     "tvl_usd": 29000000,
+     "audit": "none",
+     "shapes": [
+      "3",
+      "4"
+     ],
+     "gap": "resolve RWA lending pool + NAV source"
+    },
+    {
+     "name": "Avalon Superearn",
+     "chains": [
+      "ethereum"
+     ],
+     "listed": "2026-02",
+     "tvl_usd": 30800000,
+     "audit": "none",
+     "token": "AVL 0x5c8d0c48810fd37a0a824d074ee290e64f7a8fa2 (proxy impl 0x3228995749610bea00b59c44f8d1df21c14027f1, 2025-01-03)",
+     "shapes": [
+      "4"
+     ],
+     "gap": "resolve earn vault; totalAssets/withdraw-allowance"
+    },
+    {
+     "name": "ADI Bridge",
+     "chains": [
+      "ethereum"
+     ],
+     "listed": "2026-07",
+     "tvl_usd": 4500000,
+     "audit": "none",
+     "token": "ADI 0x8b1484d57abbe239bb280661377363b03c89caea (proxy impl 0x9cb8142aebbcdc60af7c97af897a67a8f3ca71c2, 2025-11-20)",
+     "shapes": [
+      "2",
+      "B"
+     ],
+     "gap": "resolve bridge mint/release executor"
+    },
+    {
+     "name": "Alvara",
+     "chains": [
+      "ethereum",
+      "base"
+     ],
+     "token": "ALVA 0x8e729198d1c59b82bd6bba579310c40d740a11c2 (proxy impl 0x5669fa5a70ce0837dfca8c71eda8c9c7e3177c08, 2024-02-25)",
+     "audit": "none",
+     "shapes": [
+      "4"
+     ],
+     "gap": "resolve BTS factory + live basket; NAV component pricing"
+    },
+    {
+     "name": "Hibachi Bridge",
+     "chains": [
+      "arbitrum"
+     ],
+     "listed": "2026-05",
+     "tvl_usd": 5300000,
+     "audit": "none",
+     "shapes": [
+      "2",
+      "B"
+     ],
+     "gap": "resolve executor"
+    },
+    {
+     "name": "TxFlow Bridge",
+     "chains": [
+      "arbitrum"
+     ],
+     "listed": "2026-04",
+     "tvl_usd": 15100000,
+     "audit": "audited",
+     "shapes": [
+      "2",
+      "B"
+     ],
+     "gap": "resolve executor; audited != current state"
+    },
+    {
+     "name": "SODAX/SoDEX Bridge",
+     "chains": [
+      "arbitrum",
+      "bsc",
+      "ethereum",
+      "base"
+     ],
+     "listed": "2026-08",
+     "token": "SOSO 0x624e2e7fdc8903165f64891672267ab0fcb98831 (base)",
+     "shapes": [
+      "1",
+      "2",
+      "B"
+     ],
+     "gap": "resolve settlement/mint contract"
+    }
+   ],
+   "excluded_as_watched": [
+    "Chainlink CCIP",
+    "Circle Gateway",
+    "Robinhood Chain Bridge",
+    "Grove Finance",
+    "Hyperlane",
+    "Cooler Loans"
+   ]
+  },
+  {
+   "id": "C5",
+   "name": "Signature/proof verification (largest class)",
+   "tier": "FLAGGED",
+   "shapes": [
+    "1"
+   ],
+   "exemplar": "Giddy $1.3M Apr2026 EIP-712 domain-separator replay (Polygon, off-chain-set but shape validates)",
+   "grep_subshapes": [
+    "EIP-712 struct hash covers fewer fields than struct",
+    "isValidSignature vs caller-supplied signer",
+    "ecrecover result never compared to address(0)",
+    "abi.encodePacked over 2+ consecutive dynamic-bytes (SWC-133)",
+    "discarded staticcall success flag",
+    "entrypoint shaped like bypass (prooflessDeposit/claimWithSig)"
+   ],
+   "target_families": [
+    "obscure intent/RFQ settlers & gasless claim relayers (CoW/UniswapX/1inch-Fusion forks)",
+    "airdrop/points claim distributors (also shape 5)",
+    "permit-based zap routers",
+    "LayerZero OApp receivers verifying a signature not the endpoint"
+   ]
+  },
+  {
+   "id": "C6",
+   "name": "Live-state conditions",
+   "shapes": [
+    "6"
+   ],
+   "confirmed": [
+    {
+     "ref": "C2 Planet oracle",
+     "note": "live registry/settings contract funded markets resolve through"
+    }
+   ],
+   "method": [
+    "EIP-1967 impl slot set while initializer-guard slot still 0 (callable initialize* on live proxy)",
+    "oracle configured pool -> address(0) via fee tier not in {100,500,3000,10000} so getPool()==0",
+    "admin/owner == address(0) where check needs nonzero",
+    "governance timelock queue holding proxy-upgrade/role-reassign on a contract with live approvals"
+   ]
+  }
+ ]
+}
