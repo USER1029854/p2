@@ -9,7 +9,8 @@
    "DefiLlama /forks & /oracles paywalled",
    "approval counts are ~1yr lower bounds (getLogs 1000 cap)",
    "shape1(signature) & shape4(4626) handed over as family+method"
-  ]
+  ],
+  "companion_file": "candidate-addresses.md (full per-candidate address dossier)"
  },
  "clusters": [
   {
@@ -66,7 +67,8 @@
       "arbitrum",
       "base",
       "bsc"
-     ]
+     ],
+     "owner": "0x55117ecCc867dB72Aeb25f728cCf57C3C3B4fAee"
     },
     {
      "tier": "CONFIRMED-LIVE",
@@ -93,7 +95,8 @@
       "arbitrum",
       "base",
       "bsc"
-     ]
+     ],
+     "owner": "0xb0BBff6311b7F245761A7846d3Ce7B1b100C1836"
     },
     {
      "tier": "CONFIRMED-LIVE",
@@ -176,16 +179,160 @@
       "re-exploitation: Mar2026 attack failed only on out-of-gas; patch status unknown"
      ],
      "role": "oracle/registry",
-     "siblings_prefixes_need_full_resolution": [
-      "Comptroller 0x1e0c9d09...",
-      "gUSDT 0x045e2df6...->0x2f64203e...",
-      "gAQUA 0xcd221e15...->0x62535b49...",
-      "AQUA 0xb3cb6d2f...",
-      "AQUA/WBNB pair 0x7cde1a8e..."
-     ],
      "fork": "Compound V2 UniswapAnchoredView (forked to PancakeSwap)",
      "review": "one failed attack documented; obscure; likely abandoned",
-     "disclosure": "likely none (verify) -> direct outreach"
+     "disclosure": "likely none (verify) -> direct outreach",
+     "oracle_owner": "0xfd525f21c17f2469b730a118e0568b4b459d61b9",
+     "anchorPeriod_sec": 1800,
+     "markets": [
+      {
+       "i": 0,
+       "gToken": "0x190354707ad8221be30bf5f097fa51c9b1ebdb29",
+       "sym": "gBNB",
+       "underlying": "0x0000000000000000000000000000000000000000",
+       "pool": "0xd99c7f6c65857ac913a8f880a4cb84032ab2fc5b",
+       "price": "REPORTER"
+      },
+      {
+       "i": 1,
+       "gToken": "0xe983cf03314830d9b4d5e87594bb50215438e19a",
+       "sym": "gBUSD",
+       "underlying": "0xe9e7cea3dedca5984780bafc599bd69add087d56",
+       "pool": "0x58f876857a02d6762e0101bb5c46a8c1ed44dc16",
+       "price": "REPORTER"
+      },
+      {
+       "i": 2,
+       "gToken": "0xb56aea60744ed5aea8f1639dd1f574b102618d46",
+       "sym": "gUSDC",
+       "underlying": "0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d",
+       "pool": "0xd99c7f6c65857ac913a8f880a4cb84032ab2fc5b",
+       "price": "REPORTER"
+      },
+      {
+       "i": 3,
+       "gToken": "0x045e2df638ebec29130dd3be61161cba5f00a9c8",
+       "sym": "gUSDT",
+       "underlying": "0x55d398326f99059ff775485246999027b3197955",
+       "pool": "0x16b9a82891338f9ba80e2d6970fdda79d1eb0dae",
+       "price": "REPORTER"
+      },
+      {
+       "i": 4,
+       "gToken": "0xc73009ceecf7a11da93d1472211486bb883beb40",
+       "sym": "gFRAX",
+       "underlying": "0x90c97f71e18723b0cf0dfa30ee176ab653e89f40",
+       "pool": "0x0000000000000000000000000000000000000000",
+       "price": "TWAP",
+       "flag": "shape6-pool-address0"
+      },
+      {
+       "i": 5,
+       "gToken": "0x9c53267a58a54df78dad8db48a118222998c71b4",
+       "sym": "gDAI",
+       "underlying": "0x1af3f329e8be154074d8769d1ffa4ee058b1dbc3",
+       "pool": "0xc7c3ccce4fa25700fd5574da7e200ae28bbd36a3",
+       "price": "REPORTER"
+      },
+      {
+       "i": 6,
+       "gToken": "0x0c6dd143f4b86567d6c21e8ccfd0300f00896442",
+       "sym": "gGAMMA",
+       "underlying": "0xb3cb6d2f8f2fde203a022201c81a96c167607f15",
+       "pool": "0x7cde1a8ee90e7b03fbd554dfea9c341326719f0f",
+       "price": "TWAP",
+       "flag": "shape3"
+      },
+      {
+       "i": 7,
+       "gToken": "0x666fa13501ce90c6f8c078313bd72f1f95197c5d",
+       "sym": "gETH",
+       "underlying": "0x2170ed0880ac9a755fd29b2688956bd959f933f8",
+       "pool": "0x74e4716e431f45807dcf19f284c7aa99f18a4fbc",
+       "price": "REPORTER"
+      },
+      {
+       "i": 8,
+       "gToken": "0x2c120ca3e7ccdff2d3680953a4c984519acb8050",
+       "sym": "gBTCB",
+       "underlying": "0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c",
+       "pool": "0x61eb789d75a95caa3ff50ed7e47b96c132fec082",
+       "price": "REPORTER"
+      },
+      {
+       "i": 9,
+       "gToken": "0xc019728cccdc45cda6a051802878c00e563c1e78",
+       "sym": "gAVAX",
+       "underlying": "0x1ce0c2827e2ef14d5c4f29a091d735a204794041",
+       "pool": "0x40afc7cbd0dc2be5860f0035b717d20afb4827b2",
+       "price": "REPORTER"
+      },
+      {
+       "i": 10,
+       "gToken": "0x5d6c2a76fe1a117a2b0eb436a49923a01e497d79",
+       "sym": "gCAKE",
+       "underlying": "0x0e09fabb73bd3ade0a17ecc321fd13a19e81ce82",
+       "pool": "0x0ed7e52944161450477ee417de9cd3a859b14fd0",
+       "price": "REPORTER"
+      },
+      {
+       "i": 11,
+       "gToken": "0x407e49480643e338ae36612b220f0607e90429dc",
+       "sym": "gADA",
+       "underlying": "0x3ee2200efb3400fabb9aacf31297cbdd1d435d47",
+       "pool": "0x28415ff2c35b65b9e5c7de82126b4015ab9d031f",
+       "price": "REPORTER"
+      },
+      {
+       "i": 12,
+       "gToken": "0xcd221e1504442671671d3330cb8e916a5edc3fc7",
+       "sym": "gGAMMA",
+       "underlying": "0xb3cb6d2f8f2fde203a022201c81a96c167607f15",
+       "pool": "0x7cde1a8ee90e7b03fbd554dfea9c341326719f0f",
+       "price": "TWAP",
+       "flag": "shape3-legacy"
+      },
+      {
+       "i": 13,
+       "gToken": "0x2f5d7a9d8d32c16e41af811744db9f15d853e0a5",
+       "sym": "gAQUA",
+       "underlying": "0x72b7d61e8fc8cf971960dd9cfa59b8c829d91991",
+       "pool": "0x03028d2f8b275695a1c6afb69a4765e3666e36d9",
+       "price": "TWAP",
+       "flag": "shape3-mar2026-attack-path"
+      },
+      {
+       "i": 14,
+       "gToken": "0x0be66da1d2e4482e95d7e4c5051eb662711aa667",
+       "sym": "gXRP",
+       "underlying": "0x1d2f0da169ceb9fc7b3144628db156f3f6c60dbe",
+       "pool": "0x03f18135c44c64ebfdcbad8297fe5bdafdbbdd86",
+       "price": "REPORTER"
+      },
+      {
+       "i": 15,
+       "gToken": "0xe39fa6154cce2f859bc6976cd19a0d49f4962428",
+       "sym": "gBNBx",
+       "underlying": "0x1bdd3cf7f79cfb8edbb955f20ad99211551ba275",
+       "pool": "0x0000000000000000000000000000000000000000",
+       "price": "TWAP",
+       "flag": "shape6-pool-address0"
+      }
+     ],
+     "aqua_token": "0x72b7d61e8fc8cf971960dd9cfa59b8c829d91991",
+     "aqua_wbnb_pool": "0x03028d2f8b275695a1c6afb69a4765e3666e36d9",
+     "gamma_token": "0xb3cb6d2f8f2fde203a022201c81a96c167607f15",
+     "gamma_wbnb_pool": "0x7cde1a8ee90e7b03fbd554dfea9c341326719f0f",
+     "priority_twap_markets": [
+      "0x2f5d7a9d8d32c16e41af811744db9f15d853e0a5",
+      "0x0c6dd143f4b86567d6c21e8ccfd0300f00896442",
+      "0xcd221e1504442671671d3330cb8e916a5edc3fc7"
+     ],
+     "shape6_zero_pool_markets": [
+      "0xc73009ceecf7a11da93d1472211486bb883beb40",
+      "0xe39fa6154cce2f859bc6976cd19a0d49f4962428"
+     ],
+     "comptroller": "GAP: comptroller()/oracle() revert on gTokens; resolve via bscscan/unitroller slot"
     },
     {
      "tier": "FLAGGED",
@@ -240,7 +387,9 @@
      ],
      "role": "reference impl; forks are the targets",
      "review": "watched (GMX Immunefi active)",
-     "disclosure": "GMX Immunefi"
+     "disclosure": "GMX Immunefi",
+     "vaultPriceFeed": "0x2d68011bca022ed0e474264145f46cc4de96a002",
+     "gov": "0x718507c37aa801a4b37aae70df8b2cb0bd4674b5"
     },
     {
      "tier": "CONFIRMED-LIVE",
@@ -262,7 +411,11 @@
       "LVL/LGO tokens"
      ],
      "fork": "Level Finance (GMX-family, BSC); wound down -> deprecated",
-     "disclosure": "likely no active bounty (verify)"
+     "disclosure": "likely no active bounty (verify)",
+     "implementation": "0x0e6d6c8d7604a7ef4948bbf421c4a031d9eeddb2",
+     "proxyAdmin": "0x8f886b4b10344289cead777953f95fa0317bcd33",
+     "owner_distributor": "0x6023c6afa26a68e05672f111fdbb1de93cbac621",
+     "LVL_token": "0xb64e280e9d1b5dbec4accedb2257a87b400db149"
     },
     {
      "tier": "FLAGGED",
